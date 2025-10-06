@@ -1,0 +1,4 @@
+contracts/node_modules
+frontend/node_modules
+mock-digilocker/node_modules
+frontend/.next

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>SwiftYield - Next-Gen DeFi Lending</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: "Arial", sans-serif;
+				background: #0a0e1a;
+				color: white;
+				line-height: 1.6;
+			}
+
+			.navbar {
+				padding: 1rem 2rem;
+				background: rgba(10, 14, 26, 0.9);
+				backdrop-filter: blur(10px);
+				position: fixed;
+				width: 100%;
+				top: 0;
+				z-index: 1000;
+				border-bottom: 1px solid #1a1f2e;
+			}
+
+			.nav-content {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+
+			.logo {
+				font-size: 1.8rem;
+				font-weight: bold;
+				background: linear-gradient(135deg, #00d4ff, #5b73ff);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+			}
+
+			.hero {
+				padding: 120px 2rem 80px;
+				text-align: center;
+				background: radial-gradient(
+					ellipse at center,
+					#1a1f2e 0%,
+					#0a0e1a 100%
+				);
+			}
+
+			.hero-content {
+				max-width: 800px;
+				margin: 0 auto;
+			}
+
+			.hero h1 {
+				font-size: 3.5rem;
+				margin-bottom: 1rem;
+				background: linear-gradient(135deg, #00d4ff, #5b73ff);
+				-webkit-background-clip: text;
+				-webkit-text-fill-color: transparent;
+				font-weight: bold;
+			}
+
+			.hero p {
+				font-size: 1.3rem;
+				margin-bottom: 2rem;
+				/* color: black; */
+			}
+
+			.cta-section {
+				background: linear-gradient(135deg, #1a1f2e, #2a2f3e);
+				padding: 3rem 2rem;
+				margin: 2rem auto;
+				border-radius: 20px;
+				max-width: 600px;
+				border: 1px solid #3a4553;
+			}
+
+			.connect-btn {
+				background: linear-gradient(135deg, #00d4ff, #5b73ff);
+				color: white;
+				border: none;
+				padding: 18px 40px;
+				font-size: 1.2rem;
+				border-radius: 50px;
+				cursor: pointer;
+				transition: all 0.3s ease;
+				font-weight: 600;
+				width: 100%;
+				margin-bottom: 1rem;
+			}
+
+			.connect-btn:hover {
+				transform: translateY(-3px);
+				box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+			}
+
+			.connect-btn:disabled {
+				opacity: 0.6;
+				cursor: not-allowed;
+				transform: none;
+			}
+
+			.features {
+				padding: 80px 2rem;
+				background: #0f1419;
+			}
+
+			.features-grid {
+				max-width: 1200px;
+				margin: 0 auto;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 2rem;
+			}
+
+			.feature-card {
+				background: linear-gradient(135deg, #1a1f2e, #2a2f3e);
+				padding: 2rem;
+				border-radius: 15px;
+				border: 1px solid #3a4553;
+				text-align: center;
+			}
+
+			.feature-icon {
+				font-size: 3rem;
+				margin-bottom: 1rem;
+			}
+
+			.feature-card h3 {
+				margin-bottom: 1rem;
+				color: #00d4ff;
+			}
+
+			.stats {
+				padding: 60px 2rem;
+				background: #1a1f2e;
+				text-align: center;
+			}
+
+			.stats-grid {
+				max-width: 800px;
+				margin: 0 auto;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+				gap: 2rem;
+			}
+
+			.stat h3 {
+				font-size: 2.5rem;
+				color: #00d4ff;
+				margin-bottom: 0.5rem;
+			}
+
+			.welcome-section {
+				background: linear-gradient(135deg, #00d4ff, #5b73ff);
+				color: black;
+				padding: 3rem 2rem;
+				text-align: center;
+				margin: 2rem auto;
+				border-radius: 20px;
+				max-width: 600px;
+				display: none;
+			}
+
+			.welcome-section h2 {
+				font-size: 2rem;
+				margin-bottom: 1rem;
+			}
+
+			.wallet-address {
+				background: rgba(255, 255, 255, 0.2);
+				padding: 1rem;
+				border-radius: 10px;
+				margin-top: 1rem;
+				font-family: monospace;
+			}
+
+			.error-message {
+				color: #ff6b6b;
+				margin-top: 1rem;
+				padding: 1rem;
+				background: rgba(255, 107, 107, 0.1);
+				border-radius: 10px;
+				display: none;
+			}
+
+			@media (max-width: 768px) {
+				.hero h1 {
+					font-size: 2.5rem;
+				}
+
+				.hero p {
+					font-size: 1.1rem;
+				}
+
+				.navbar {
+					padding: 1rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="navbar">
+			<div class="nav-content">
+				<div class="logo">SwiftYield</div>
+				<div style="color: #a0a9c0">Next-Gen DeFi Lending</div>
+			</div>
+		</nav>
+
+		<section class="hero">
+			<div class="hero-content">
+				<h1>Lend. Borrow. Earn.</h1>
+				<p>
+					Access institutional-grade DeFi lending with government-verified
+					identity. No KYC hassles, complete privacy.
+				</p>
+
+				<div class="cta-section" id="connectionSection">
+					<h3 style="margin-bottom: 1rem; color: #00d4ff">
+						🔐 Identity-Verified Access
+					</h3>
+					<p style="margin-bottom: 2rem; color: #a0a9c0">
+						Connect your wallet with ZCage NFT verification to access exclusive
+						lending pools
+					</p>
+					<button id="connectBtn" class="connect-btn">
+						Connect Wallet with ZCage NFT Verification
+					</button>
+					<div id="errorMessage" class="error-message"></div>
+				</div>
+
+				<div id="welcomeSection" class="welcome-section">
+					<h2>Hello Anonymous Panda!</h2>
+					<p>
+						Welcome to <strong>SwiftYield</strong>. Your identity has been
+						verified through ZCage NFT.
+					</p>
+					<div class="wallet-address">
+						<strong>Connected Wallet:</strong><br />
+						<span id="walletAddress"></span>
+					</div>
+					<p style="margin-top: 1rem; opacity: 0.9">
+						Your wallet is now connected and verified. Start lending and
+						borrowing.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="stats">
+			<div class="stats-grid">
+				<div class="stat">
+					<h3>$2.4B</h3>
+					<p>Total Value Locked</p>
+				</div>
+				<div class="stat">
+					<h3>12.5%</h3>
+					<p>Average APY</p>
+				</div>
+				<div class="stat">
+					<h3>50K+</h3>
+					<p>Verified Users</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="features">
+			<div class="features-grid">
+				<div class="feature-card">
+					<div class="feature-icon">🛡️</div>
+					<h3>Government-Backed Verification</h3>
+					<p>
+						Prove your identity through DigiLocker without revealing personal
+						data. Complete regulatory compliance.
+					</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">🔒</div>
+					<h3>Zero-Knowledge Privacy</h3>
+					<p>
+						Verify age and nationality without exposing sensitive information.
+						Your data stays private.
+					</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">⚡</div>
+					<h3>Instant Access</h3>
+					<p>
+						No lengthy KYC processes. Connect wallet, verify NFT, start lending
+						in seconds.
+					</p>
+				</div>
+				<div class="feature-card">
+					<div class="feature-icon">🌐</div>
+					<h3>Cross-Chain Compatible</h3>
+					<p>
+						One verification works across all supported blockchains and DeFi
+						protocols.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<script src="https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+		<script>
+			const connectBtn = document.getElementById("connectBtn");
+			const errorMessage = document.getElementById("errorMessage");
+			const welcomeSection = document.getElementById("welcomeSection");
+			const connectionSection = document.getElementById("connectionSection");
+			const walletAddressSpan = document.getElementById("walletAddress");
+
+			async function connectWallet() {
+				try {
+					// Check if MetaMask is installed
+					if (typeof window.ethereum === "undefined") {
+						throw new Error(
+							"MetaMask is not installed. Please install MetaMask to continue."
+						);
+					}
+
+					// Request account access
+					connectBtn.textContent = "Connecting...";
+					connectBtn.disabled = true;
+					errorMessage.style.display = "none";
+
+					const provider = new ethers.providers.Web3Provider(window.ethereum);
+					const accounts = await provider.send("eth_requestAccounts", []);
+
+					if (accounts.length === 0) {
+						throw new Error(
+							"No accounts found. Please connect your MetaMask wallet."
+						);
+					}
+
+					const account = accounts[0];
+
+					// Simulate ZCage NFT verification
+					connectBtn.textContent = "Verifying ZCage NFT...";
+					await new Promise((resolve) => setTimeout(resolve, 2000));
+
+					// Show welcome message
+					walletAddressSpan.textContent = account;
+					connectionSection.style.display = "none";
+					welcomeSection.style.display = "block";
+				} catch (error) {
+					console.error("Connection error:", error);
+					errorMessage.textContent = error.message;
+					errorMessage.style.display = "block";
+					connectBtn.textContent = "Connect Wallet with ZCage NFT Verification";
+					connectBtn.disabled = false;
+				}
+			}
+
+			connectBtn.addEventListener("click", connectWallet);
+
+			// Check if already connected on page load
+			window.addEventListener("load", async () => {
+				if (typeof window.ethereum !== "undefined") {
+					try {
+						const provider = new ethers.providers.Web3Provider(window.ethereum);
+						const accounts = await provider.listAccounts();
+						if (accounts.length > 0) {
+							const account = accounts[0];
+							walletAddressSpan.textContent = account;
+							connectionSection.style.display = "none";
+							welcomeSection.style.display = "block";
+						}
+					} catch (error) {
+						console.log("Not connected");
+					}
+				}
+			});
+
+			// Listen for account changes
+			if (typeof window.ethereum !== "undefined") {
+				window.ethereum.on("accountsChanged", (accounts) => {
+					if (accounts.length === 0) {
+						connectionSection.style.display = "block";
+						welcomeSection.style.display = "none";
+						connectBtn.textContent =
+							"Connect Wallet with ZCage NFT Verification";
+						connectBtn.disabled = false;
+					} else {
+						const account = accounts[0];
+						walletAddressSpan.textContent = account;
+						connectionSection.style.display = "none";
+						welcomeSection.style.display = "block";
+					}
+				});
+			}
+		</script>
+	</body>
+</html>
